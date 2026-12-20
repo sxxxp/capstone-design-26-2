@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice Deepfake Profiler</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="mark">◉</span>
+    <div>
+      <h1>VOICE<span>/</span>PROFILER</h1>
+      <p>딥페이크 음성 판단 근거 분석</p>
+    </div>
+  </div>
+  <form id="upload" class="upload">
+    <label class="drop" id="drop">
+      <input type="file" id="file" accept="audio/*,.wav,.flac,.mp3,.ogg,.m4a">
+      <span id="fileLabel">음성 파일을 끌어다 놓거나 클릭</span>
+    </label>
+    <button type="submit" id="analyzeBtn" disabled>분석</button>
+  </form>
+</header>
+
+<div id="status" class="status" hidden></div>
+
+<main id="report" hidden>
+  <section class="verdict panel">
+    <div class="gaugewrap">
+      <div class="label">P(fake)</div>
+      <div class="big" id="pFake">–</div>
+      <div class="gauge"><div class="fill"></div><div class="marker" id="gMarker"></div>
+        <span class="tick" style="left:40%"></span><span class="tick" style="left:70%"></span></div>
+      <div class="gscale"><span>실제</span><span>경계</span><span>합성 의심</span></div>
+    </div>
+    <div class="vtext">
+      <div class="verdictLabel" id="verdictLabel">–</div>
+      <div class="partialNote" id="partialNote"></div>
+      <ul class="models" id="models"></ul>
+    </div>
+    <dl class="meta" id="meta"></dl>
+  </section>
+
+  <section class="viewer panel">
+    <div class="toolbar">
+      <button class="play" id="playBtn" title="재생/정지">▶</button>
+      <span class="time mono" id="timeLbl">0.00 / 0.00 s</span>
+      <div class="toggles">
+        <label><input type="checkbox" data-layer="heat" checked><i class="sw heat"></i>기여도 히트맵</label>
+        <label><input type="checkbox" data-layer="regions" checked><i class="sw reg"></i>의심 영역</label>
+        <label><input type="checkbox" data-layer="f0" checked><i class="sw f0"></i>F0 윤곽</label>
+        <label><input type="checkbox" data-layer="bw" checked><i class="sw bw"></i>유효대역폭</label>
+        <label><input type="checkbox" data-layer="sil" checked><i class="sw sil"></i>디지털 무음</label>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="gutter yaxis" id="yaxis"></div>
+      <div class="stage" id="stage">
+        <canvas id="spec"></canvas><canvas id="overlay"></canvas><canvas id="cursor"></canvas>
+        <div class="tip mono" id="tip" hidden></div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="gutter tracklbl"><span>P(fake)</span><span><i class="dl">Δp</i> 시간</span></div>
+      <div class="stage track"><canvas id="curve"></canvas><canvas id="curveCursor"></canvas></div>
+    </div>
+    <div class="row">
+      <div class="gutter tracklbl"><span>발화</span></div>
+      <div class="words" id="words"></div>
+    </div>
+    <div class="row">
+      <div class="gutter"></div>
+      <div class="xaxis mono" id="xaxis"></div>
+    </div>
+    <p class="hint">스펙트로그램을 클릭하면 그 지점부터 재생 · 빨간 박스(R#)를 클릭하면 그 구간만 재생 · 빨강 = 가리면 fake 판단이 약해지는 영역(=판단 근거), 파랑 = 반대</p>
+  </section>
+
+  <section class="panel explain">
+    <h2>분석 결과 해석 <small id="explainSrc"></small></h2>
+    <div id="explainText" class="etext"></div>
+    <div class="ground" id="ground"></div>
+    <details><summary>설명에 쓰인 근거 데이터(evidence JSON)</summary><pre id="evidence" class="mono"></pre></details>
+  </section>
+
+  <div class="cols">
+    <section class="panel">
+      <h2>주파수 대역별 기여 <small>양(+) <i class="dl">Δp</i> 합의 비율</small></h2>
+      <div id="bands" class="bands"></div>
+    </section>
+    <section class="panel">
+      <h2>의심 영역 <small>occlusion <i class="dl">Δp</i> 상위</small></h2>
+      <div id="regions" class="regions"></div>
+    </section>
+  </div>
+
+  <section class="panel">
+    <h2>음향 단서 <small>모델과 독립적인 신호처리 측정 · 교차검증용</small></h2>
+    <div id="cues" class="cues"></div>
+  </section>
+
+
+  <footer class="foot">탐지 결과와 설명은 참고용이며 법적·수사적 단독 근거가 될 수 없습니다. 공개 모델은 학습 분포(언어·TTS·코덱) 밖에서 오판할 수 있습니다.</footer>
+</main>
+
+<audio id="audio" preload="auto"></audio>
+<script src="/static/app.js"></script>
+</body>
+</html>

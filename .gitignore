@@ -1,0 +1,52 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# 비밀 정보 (API 키·토큰)
+.env
+.env.*
+.claude/settings.local.json
+
+# 모델 (첫 분석 때 또는 tools/download_models.py로 자동 다운로드)
+models/
+*.onnx
+*.onnx.data
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+
+# 데이터셋·음성 (용량·라이선스 문제로 올리지 않음)
+# 벤치마크 목록(manifest.csv)과 결과 CSV만 올림
+data/*
+!data/bench_ko/
+data/bench_ko/*
+!data/bench_ko/manifest.csv
+!data/bench_ko/results/
+incoming/
+samples/
+*.wav
+*.mp3
+*.m4a
+*.flac
+*.ogg
+*.opus
+*.parquet
+
+# 배포 묶음·압축 파일
+dist/
+*.zip
+
+# 생성물
+demo.html
+server/reference_stats.json
+
+# OS·에디터
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

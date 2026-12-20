@@ -1,0 +1,14 @@
+# Python 3.12+ (3.14 확인). GPU(CUDA) torch 는 setup.sh 가 PyTorch 인덱스에서 먼저 설치
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-multipart>=0.0.9
+numpy>=1.24
+scipy>=1.10
+soundfile>=0.12
+av>=12                  # m4a·aac·ogg 등 디코딩 (ffmpeg 내장, 시스템 ffmpeg 불필요)
+librosa>=0.10            # 그 밖의 형식 예비 경로
+onnxruntime-gpu[cuda,cudnn]>=1.24   # XLSR-SLS 탐지. GPU 없으면 onnxruntime 으로 교체
+torch>=2.6
+transformers>=5.0        # EXAONE 4.0 지원, dtype= 인자
+accelerate>=0.30
+huggingface_hub>=0.24
